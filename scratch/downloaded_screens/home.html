@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500&amp;family=Geist:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#2c3138",
+                    "inverse-primary": "#006b5f",
+                    "tertiary-fixed": "#e1e2eb",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "secondary-fixed": "#e9ddff",
+                    "surface-dim": "#0f141b",
+                    "on-background": "#dee2ec",
+                    "primary": "#57f1db",
+                    "on-tertiary-container": "#4a4d54",
+                    "on-primary": "#003731",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "on-tertiary-fixed": "#191c22",
+                    "on-surface-variant": "#bacac5",
+                    "surface-container-high": "#252a32",
+                    "error-container": "#93000a",
+                    "tertiary-container": "#bcbec7",
+                    "on-tertiary-fixed-variant": "#44474e",
+                    "error": "#ffb4ab",
+                    "surface": "#0f141b",
+                    "secondary-container": "#571bc1",
+                    "tertiary-fixed-dim": "#c4c6cf",
+                    "surface-container-lowest": "#090f15",
+                    "on-surface": "#dee2ec",
+                    "secondary": "#d0bcff",
+                    "outline-variant": "#3c4a46",
+                    "surface-container-low": "#171c23",
+                    "primary-fixed": "#62fae3",
+                    "surface-container": "#1b2027",
+                    "on-secondary-container": "#c4abff",
+                    "inverse-surface": "#dee2ec",
+                    "on-tertiary": "#2e3037",
+                    "surface-bright": "#343941",
+                    "outline": "#859490",
+                    "tertiary": "#d8dae3",
+                    "on-error": "#690005",
+                    "primary-fixed-dim": "#3cddc7",
+                    "on-secondary": "#3c0091",
+                    "primary-container": "#2dd4bf",
+                    "surface-variant": "#30353d",
+                    "surface-container-highest": "#30353d",
+                    "background": "#0f141b",
+                    "on-primary-container": "#00574d",
+                    "surface-tint": "#3cddc7",
+                    "on-primary-fixed": "#00201c",
+                    "on-primary-fixed-variant": "#005047",
+                    "on-secondary-fixed": "#23005c",
+                    "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "margin-mobile": "20px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Geist"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Sora"],
+                    "headline-lg-mobile": ["Sora"],
+                    "display": ["Sora"],
+                    "label-md": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Sora"],
+                    "headline-sm": ["Sora"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["20px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>body {
+    background-color: #0f141b;
+    color: #dee2ec;
+    overflow-x: hidden
+    }
+.glass-panel {
+    background: rgba(48, 53, 61, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1)
+    }
+.mesh-gradient-1 {
+    background: radial-gradient(at 0% 0%, #2dd4bf 0, transparent 50%), radial-gradient(at 100% 100%, #571bc1 0, transparent 50%)
+    }
+.mesh-gradient-2 {
+    background: radial-gradient(at 100% 0%, #d0bcff 0, transparent 50%), radial-gradient(at 0% 100%, #2dd4bf 0, transparent 50%)
+    }
+.mesh-gradient-3 {
+    background: radial-gradient(at 50% 0%, #3cddc7 0, transparent 50%), radial-gradient(at 50% 100%, #5516be 0, transparent 50%)
+    }
+.noise-overlay {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAiYDVKp9QIEJp8lCQHWBXHNodvVifb89SclQ8sbZqWl7Yun9Rii01Uaq6XYNtoRQ3XhVVrl0C0a3VAPoPtHI5IsEKztC0itWwPxqiFEhXSfLL3TmqgRGNg9_-vsXXwi08SASZ0iH-Y65wf23hgH4OsQufSkBX9ttQRphmQM6Hxx96yLvpApRN-TnvY6EdMGSIGIttPNJ-kgok3RrQaJqep41DbI4S4dR1ooQGCMFmVRyMPKbwNX97L99WL4tXp0Eny0O0Egluzt3s);
+    opacity: 0.05;
+    pointer-events: none
+    }
+.reveal-item {
+    opacity: 0;
+    transform: translatey(20px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1)
+    }
+.reveal-item.active {
+    opacity: 1;
+    transform: translatey(0)
+    }
+.hero-glow {
+    filter: blur(120px);
+    background: linear-gradient(135deg, rgba(45, 212, 191, 0.15) 0%, rgba(87, 27, 193, 0.15) 100%)
+    }
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+        } 50% {
+        transform: translateY(-10px);
+        } 100% {
+        transform: translateY(0px);
+        }
+    }
+.animate-float {
+    animation: float 6s ease-in-out infinite
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }</style>
+</head>
+<body class="selection:bg-primary/30">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-container-max rounded-full border border-white/10 bg-surface/5 backdrop-blur-[20px] flex justify-between items-center px-8 py-4 z-50 shadow-[0_0_40px_-10px_rgba(45,212,191,0.3)]">
+<div class="flex items-center gap-2">
+<span class="font-display text-headline-sm text-primary tracking-tighter">TechCulture</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-primary relative after:content-[''] after:absolute after:-bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:bg-primary after:rounded-full transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]" href="#">Home</a>
+<a class="font-label-md text-label-md text-on-surface/70 hover:text-primary transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]" href="#">Write</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface/70 hover:text-primary transition-colors cursor-pointer">search</button>
+<button class="bg-primary-container text-on-primary-container font-label-md text-label-md px-6 py-2 rounded-full active:scale-95 transition-transform">Login</button>
+</div>
+</nav>
+<main class="relative pt-32">
+<!-- Hero Section -->
+<section class="relative px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-20 overflow-visible">
+<div class="absolute -top-20 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 hero-glow rounded-full z-0"></div>
+<div class="relative z-10 text-center max-w-4xl mx-auto space-y-8">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary animate-float">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm">TRANSFORMING DIGITAL NARRATIVES</span>
+</div>
+<h1 class="font-display text-display md:text-[80px] leading-tight text-white reveal-item active" id="hero-title">
+                    The Future of <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Tech &amp; Culture</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto reveal-item active" style="transition-delay: 100ms">
+                    Explore the symbiotic relationship between silicon and soul. Deep dives into how emerging technologies are rewriting the rules of human expression.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4 reveal-item active" style="transition-delay: 200ms">
+<button class="px-8 py-4 rounded-full bg-gradient-to-r from-primary to-secondary text-on-primary font-label-md text-label-md font-bold shadow-[0_0_20px_rgba(45,212,191,0.3)] hover:shadow-[0_0_30px_rgba(45,212,191,0.5)] transition-all duration-300 active:scale-95">
+                        Start Reading
+                    </button>
+<button class="px-8 py-4 rounded-full border border-white/10 hover:bg-white/5 font-label-md text-label-md transition-all active:scale-95">
+                        View Manifesto
+                    </button>
+</div>
+</div>
+</section>
+<!-- Category Filters -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-16">
+<div class="flex flex-wrap justify-center gap-3 reveal-item active" style="transition-delay: 300ms">
+<button class="px-6 py-2 rounded-full glass-panel bg-primary/20 text-primary border-primary/30 font-label-md text-label-md transition-all">All Stories</button>
+<button class="px-6 py-2 rounded-full glass-panel hover:bg-white/5 text-on-surface-variant hover:text-white border-white/5 font-label-md text-label-md transition-all">AI</button>
+<button class="px-6 py-2 rounded-full glass-panel hover:bg-white/5 text-on-surface-variant hover:text-white border-white/5 font-label-md text-label-md transition-all">Design</button>
+<button class="px-6 py-2 rounded-full glass-panel hover:bg-white/5 text-on-surface-variant hover:text-white border-white/5 font-label-md text-label-md transition-all">Culture</button>
+<button class="px-6 py-2 rounded-full glass-panel hover:bg-white/5 text-on-surface-variant hover:text-white border-white/5 font-label-md text-label-md transition-all">Dev</button>
+</div>
+</section>
+<!-- Content Grid -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter pb-40">
+<!-- Main Content Area -->
+<div class="lg:col-span-8 space-y-gutter">
+<h2 class="font-headline-md text-headline-md text-white border-l-4 border-primary pl-6 mb-8">Featured Insight</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Glass Card 1 -->
+<div class="group relative glass-panel rounded-3xl overflow-hidden reveal-item" style="transition-delay: 100ms">
+<div class="aspect-video mesh-gradient-1 relative">
+<div class="noise-overlay absolute inset-0"></div>
+<div class="absolute top-4 left-4">
+<span class="bg-secondary/20 text-secondary font-label-sm text-label-sm px-3 py-1 rounded-full backdrop-blur-md border border-secondary/30">AI</span>
+</div>
+</div>
+<div class="p-8 space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-white group-hover:text-primary transition-colors duration-300">The Neural Renaissance: When Code Becomes Art</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Exploring the algorithmic brushes that are redefining our collective visual language in the 21st century.</p>
+<div class="flex items-center gap-3 pt-4">
+<div class="w-10 h-10 rounded-full bg-surface-variant border border-white/10 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a professional technology journalist, with high-end editorial lighting, dark moody background, and sophisticated modern attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG2b_HLWWUB_rwsihzrCwXg4Jd_aLvY24QmrifTSQf6qjuUB-bg7ctj3E5XXddUygaTl6WjRZj0xtbH0A1HUEJKgPPnHnSxno5hrTHLXd-nUizdEuiJCpYMCXvitHfYHVsZTsOEmr1NxJr6cosR4dF8dIlAVfOjmZk5nUXOvMgKLn4kB2Ixs9C1H3GgZ66HDNl2qqOxdOeBBLo7Ph3DwqoKAcD1augGuVySu0q0wdCuGssgwsyC1nGTeu0quU4791uF4QRM-2f6IE"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-white">Alex Rivera</span>
+<span class="font-label-sm text-label-sm text-on-surface/50">8 min read</span>
+</div>
+</div>
+</div>
+<div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-primary to-transparent scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500"></div>
+</div>
+<!-- Glass Card 2 -->
+<div class="group relative glass-panel rounded-3xl overflow-hidden reveal-item" style="transition-delay: 200ms">
+<div class="aspect-video mesh-gradient-2 relative">
+<div class="noise-overlay absolute inset-0"></div>
+<div class="absolute top-4 left-4">
+<span class="bg-primary/20 text-primary font-label-sm text-label-sm px-3 py-1 rounded-full backdrop-blur-md border border-primary/30">Culture</span>
+</div>
+</div>
+<div class="p-8 space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-white group-hover:text-primary transition-colors duration-300">Digital Nomadism and the Death of the City</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">How remote infrastructure is decoupling identity from geography and creating new global tribes.</p>
+<div class="flex items-center gap-3 pt-4">
+<div class="w-10 h-10 rounded-full bg-surface-variant border border-white/10 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a young digital sociologist, with minimalist glasses, clean aesthetic, and thoughtful expression against a soft-focus architectural background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ5ISqAApOOj-lCLJP8o-4c6z0IEwzLWbWyAdq8xlaOSMD0YWalKE6jTqVQE-yODg7ft9zILZXxua6nHaCdiVh5NJbgXmOrTpbnjoKrDTbWspg0liBkJe_3f92gdKkyoiwnHUFRYmdUeixb-wgof0PmwLDTrsKcYfedpzYn_oIqI-p07oM61nkArdyZUs9zpE6dKk05MpRZLxEIPYbP0LOgAZBW6_xGzyRJhmUsRL2E4vrQOkVomkQHcKO6NCd2A-lupQ9t1sypTc"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-white">Maya Chen</span>
+<span class="font-label-sm text-label-sm text-on-surface/50">12 min read</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Wide Featured Post -->
+<div class="group relative glass-panel rounded-3xl overflow-hidden reveal-item flex flex-col md:flex-row" style="transition-delay: 300ms">
+<div class="md:w-2/5 mesh-gradient-3 relative min-h-[300px]">
+<div class="noise-overlay absolute inset-0"></div>
+</div>
+<div class="md:w-3/5 p-10 flex flex-col justify-center space-y-6">
+<div class="flex items-center gap-2">
+<span class="text-primary font-label-sm text-label-sm tracking-widest uppercase">Special Report</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant/30"></span>
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase">Cyber-Aesthetics</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-white group-hover:text-primary transition-colors duration-300">The Glassmorphic Frontier: Why Our UIs Are Becoming Translucent</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">An investigation into the psychological comfort of depth and blur in modern software interfaces.</p>
+<a class="inline-flex items-center gap-2 text-primary font-label-md text-label-md group-hover:gap-4 transition-all" href="#">
+                            Read Full Investigation <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Trending Sidebar -->
+<aside class="lg:col-span-4 space-y-12">
+<div class="glass-panel rounded-3xl p-8 space-y-8 sticky top-28 border-white/5 bg-surface-container-low/30">
+<h2 class="font-display text-headline-sm text-white border-b border-white/10 pb-4">Trending</h2>
+<div class="space-y-6">
+<div class="flex gap-6 group cursor-pointer reveal-item" style="transition-delay: 100ms">
+<span class="font-display text-headline-lg text-white/10 group-hover:text-primary/40 transition-colors">01</span>
+<div class="space-y-1">
+<h4 class="font-label-md text-label-md text-white group-hover:text-primary transition-colors">Rust vs. Zig: The Memory War</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Dev • 14.2k views</p>
+</div>
+</div>
+<div class="flex gap-6 group cursor-pointer reveal-item" style="transition-delay: 200ms">
+<span class="font-display text-headline-lg text-white/10 group-hover:text-primary/40 transition-colors">02</span>
+<div class="space-y-1">
+<h4 class="font-label-md text-label-md text-white group-hover:text-primary transition-colors">Bio-Design is the new Brutalism</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Design • 9.8k views</p>
+</div>
+</div>
+<div class="flex gap-6 group cursor-pointer reveal-item" style="transition-delay: 300ms">
+<span class="font-display text-headline-lg text-white/10 group-hover:text-primary/40 transition-colors">03</span>
+<div class="space-y-1">
+<h4 class="font-label-md text-label-md text-white group-hover:text-primary transition-colors">Decentralized Socials: Year Zero</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Culture • 8.1k views</p>
+</div>
+</div>
+</div>
+<div class="pt-6 border-t border-white/10">
+<div class="bg-gradient-to-br from-primary/10 to-secondary/10 p-6 rounded-2xl border border-white/5 space-y-4">
+<h5 class="font-label-md text-label-md text-white">Join the Newsletter</h5>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Get the Sunday digest of the week's most transformative ideas.</p>
+<div class="relative">
+<input class="w-full bg-black/30 border border-white/10 rounded-full px-4 py-2 text-label-sm focus:ring-2 focus:ring-primary focus:outline-none placeholder:text-on-surface/30" placeholder="email@example.com" type="email"/>
+<button class="absolute right-1 top-1 w-8 h-8 flex items-center justify-center bg-primary rounded-full text-on-primary">
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-20 border-t border-white/5 bg-surface-container-lowest">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-16 max-w-container-max mx-auto">
+<div class="space-y-6">
+<span class="font-display text-headline-sm text-primary">TechCulture</span>
+<p class="font-body-md text-body-md text-on-surface-variant">Critical thinking for a high-velocity world. Deciphering the algorithms of culture since 2024.</p>
+</div>
+<div class="space-y-4">
+<h6 class="font-label-md text-label-md text-white">Channels</h6>
+<ul class="space-y-2">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Technology</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Culture</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">AI &amp; Ethics</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h6 class="font-label-md text-label-md text-white">Legal</h6>
+<ul class="space-y-2">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h6 class="font-label-md text-label-md text-white">Follow</h6>
+<ul class="space-y-2">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Twitter</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">LinkedIn</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Instagram</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-white/5 py-8 text-center">
+<p class="font-body-md text-body-md text-on-surface-variant/50">© 2024 TechCulture Digital Publishing</p>
+</div>
+</footer>
+<script>
+        // Simple Intersection Observer for reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+
+        // Animated mouse-following glow effect (subtle)
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.querySelector('.hero-glow');
+            if (glow) {
+                const x = (e.clientX / window.innerWidth - 0.5) * 40;
+                const y = (e.clientY / window.innerHeight - 0.5) * 40;
+                glow.style.transform = `translate(calc(-50% + ${x}px), ${y}px)`;
+            }
+        });
+    </script>
+</body></html>
