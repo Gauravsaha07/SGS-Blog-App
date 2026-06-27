@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import {LoadingScreen} from '../components/LoadingScreen';
+import LoadingScreen from '../components/LoadingScreen';
 import { registerUser } from '../features/auth/authSlice';
 
 function Register({ navigateTo }) {
@@ -32,7 +32,7 @@ function Register({ navigateTo }) {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if(password != confirmPassword) {
+    if (password != confirmPassword) {
       toast.error('Passwords Does Not Match!')
     }
     dispatch(registerUser(formData))

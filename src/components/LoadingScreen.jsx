@@ -1,6 +1,6 @@
 import React from 'react'
 
-const LoadingScreen = ({loadingMessage = "Loading..."}) => {
+const LoadingScreen = ({ loadingMessage = "Loading..." }) => {
     return (
         <>
             <div className="min-h-screen flex items-center justify-center pt-28 pb-12 px-6 relative overflow-hidden">
