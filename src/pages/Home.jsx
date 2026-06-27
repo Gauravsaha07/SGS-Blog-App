@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import LoadingScreen from '../components/loadingScreen';
+import LoadingScreen from '../components/LoadingScreen';
 import { fetchBlogs } from '../features/blog/blogSlice';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';

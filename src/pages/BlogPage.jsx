@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { editBlog, fetchBlog , removeBlog} from '../features/blog/blogSlice'
 import { useNavigate, useParams } from 'react-router-dom'
-import LoadingScreen from '../components/loadingScreen'
+import LoadingScreen from '../components/LoadingScreen'
 import toast from 'react-hot-toast'
 
 const BlogPage = () => {

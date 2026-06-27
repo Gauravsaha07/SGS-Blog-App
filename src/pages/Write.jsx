@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { createBlog, updateBlog } from '../features/blog/blogSlice';
 import toast from 'react-hot-toast';
-import LoadingScreen from '../components/loadingScreen';
+import LoadingScreen from '../components/LoadingScreen';
 
 function Write({ navigateTo }) {
 
