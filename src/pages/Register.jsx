@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import {LoadingScreen} from '../components/loadingScreen';
+import {LoadingScreen} from '../components/LoadingScreen';
 import { registerUser } from '../features/auth/authSlice';
 
 function Register({ navigateTo }) {
