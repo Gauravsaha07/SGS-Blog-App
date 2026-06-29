@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import axios from 'axios';
+import api from '../../utils/api';
 
 const initialState = {
     blogs: [],
@@ -124,7 +125,7 @@ export default blogSlice.reducer
 export const fetchBlogs = createAsyncThunk("FETCH_BLOGS", async (_, thunkAPI) => {
 
     try {
-        const response = await axios.get("/api/blogs")
+        const response = await api.get("/api/blogs")
         return response.data.reverse()
     } catch (error) {
         let message = error.response.data.msg
@@ -135,7 +136,7 @@ export const fetchBlogs = createAsyncThunk("FETCH_BLOGS", async (_, thunkAPI) =>
 
 export const fetchBlog = createAsyncThunk("FETCH_BLOG", async (id, thunkAPI) => {
     try {
-        const response = await axios.get("/api/blogs/" + id)
+        const response = await api.get("/api/blogs/" + id)
         return response.data
     } catch (error) {
         let message = error.response.data.msg
@@ -154,7 +155,7 @@ export const createBlog = createAsyncThunk("CREATE_BLOG", async (formData, thunk
     }
 
     try {
-        const response = await axios.post("/api/blogs/", formData, options)
+        const response = await api.post("/api/blogs/", formData, options)
         return response.data
     } catch (error) {
         let message = error.response.data.msg
@@ -173,7 +174,7 @@ export const updateBlog = createAsyncThunk("UPDATE_BLOG", async (updatedBlog, th
     }
 
     try {
-        const response = await axios.put(`/api/blogs/${updatedBlog._id}`, updatedBlog, options)
+        const response = await api.put(`/api/blogs/${updatedBlog._id}`, updatedBlog, options)
         return response.data
     } catch (error) {
         let message = error.response.data.msg
@@ -192,7 +193,7 @@ export const removeBlog = createAsyncThunk("REMOVE_BLOG", async ( id, thunkAPI) 
     }
 
     try {
-        const response = await axios.delete(`/api/blogs/${id}`, options)
+        const response = await api.delete(`/api/blogs/${id}`, options)
         return response.data
     } catch (error) {
         let message = error.response.data.msg
