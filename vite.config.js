@@ -7,8 +7,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
-      "/api": {
-        target: 'https://blog-api-74l6.onrender.com',
+      "/blogs": {
+        target: 'https://sgs-api-yt2b.onrender.com/blogs',
         changeOrigin: true,
         secure: false,
       }

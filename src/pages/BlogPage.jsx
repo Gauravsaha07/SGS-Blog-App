@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { editBlog, fetchBlog , removeBlog} from '../features/blog/blogSlice'
+import { editBlog, fetchBlog, removeBlog } from '../features/blog/blogSlice'
 import { useNavigate, useParams } from 'react-router-dom'
 import LoadingScreen from '../components/LoadingScreen'
 import toast from 'react-hot-toast'
@@ -9,7 +9,7 @@ const BlogPage = () => {
 
     const { user } = useSelector(state => state.auth)
     const { blog, blogLoading, blogSuccess, blogError, blogErrorMessage } = useSelector(state => state.blog)
-
+console.log("blog getting from blog:",blog)
     const dispatch = useDispatch()
     const navigate = useNavigate()
     const { id } = useParams()
@@ -21,20 +21,34 @@ const BlogPage = () => {
         navigate("/write")
     }
 
-       const handleRemove = (id) => {
+    const handleRemove = (id) => {
         dispatch(removeBlog(id))
         navigate("/")
         // toast.success{"SGS Blog Removed"}
     }
 
-    useEffect(() => {
-        dispatch(fetchBlog(id))
+    // useEffect(() => {
+    //     dispatch(fetchBlog(id))
 
+    //     if (blogError && blogErrorMessage) {
+    //         toast.error(blogErrorMessage)
+    //     }
+
+    // }, [id, blogError, blogErrorMessage])
+
+    // 1. Fetch single blog on ID change
+    useEffect(() => {
+        if (id) {
+            dispatch(fetchBlog(id))
+        }
+    }, [id, dispatch])
+
+    // 2. Separate Toast Error Handler
+    useEffect(() => {
         if (blogError && blogErrorMessage) {
             toast.error(blogErrorMessage)
         }
-
-    }, [id, blogError, blogErrorMessage])
+    }, [blogError, blogErrorMessage])
 
     //    useEffect(() => {
     //     if (id) {

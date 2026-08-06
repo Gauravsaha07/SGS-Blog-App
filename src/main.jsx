@@ -4,6 +4,9 @@ import './index.css'
 import App from './App.jsx'
 import { Provider } from 'react-redux'
 import store from './features/store.js'
+import axios from 'axios'
+
+axios.defaults.baseURL = 'https://sgs-api-yt2b.onrender.com/blogs';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

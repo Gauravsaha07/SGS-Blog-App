@@ -1,7 +1,5 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import axios from 'axios';
-import api from '../../utils/api';
-
 const userExists = JSON.parse(localStorage.getItem('user'))
 
 
@@ -73,24 +71,24 @@ export default authSlice.reducer
 
 export const registerUser = createAsyncThunk("AUTH/REGISTER", async (formData, thunkApi) => {
   try {
-    const response = await api.post("/api/auth/register", formData)
+    const response = await axios.post("/blogs/auth/register", formData)
     localStorage.setItem('user', JSON.stringify(response.data))
     return response.data
   } catch (error) {
     let message = error.response.data.msg
-    return thunkApi.rejectWithValue(message)
+    return thunkAPI.rejectWithValue(message)
   }
 })
 
 
 export const loginUser = createAsyncThunk("AUTH/LOGIN", async (formData, thunkApi) => {
   try {
-    const response = await api.post("/api/auth/login", formData)
+    const response = await axios.post("/blogs/auth/login", formData)
     localStorage.setItem('user', JSON.stringify(response.data))
     return response.data
   } catch (error) {
     let message = error.response.data.msg
-    return thunkApi.rejectWithValue(message)
+    return thunkAPI.rejectWithValue(message)
   }
 })
 
