@@ -8,7 +8,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/blogs": {
-        target: 'https://sgs-api-yt2b.onrender.com/blogs',
+        target: 'https://blog-api-74l6.onrender.com/api/blogs',
         changeOrigin: true,
         secure: false,
       }

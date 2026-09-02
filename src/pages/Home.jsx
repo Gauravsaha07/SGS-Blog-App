@@ -54,9 +54,6 @@ function Home({ navigateTo }) {
 
   const { blogs, blogLoading, blogSuccess, blogError, blogErrorMessage } = useSelector(state => state.blog)
   const dispatch = useDispatch();
-  console.log("blogs: ",blogs)
-  console.log("blogLoading: ", blogLoading);
-  console.log("blogError: ",blogError)
   // 1. Initial Fetch (Firse tabhi chalega jab dispatch ready ho)
   useEffect(() => {
     dispatch(fetchBlogs())

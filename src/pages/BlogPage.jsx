@@ -9,7 +9,6 @@ const BlogPage = () => {
 
     const { user } = useSelector(state => state.auth)
     const { blog, blogLoading, blogSuccess, blogError, blogErrorMessage } = useSelector(state => state.blog)
-console.log("blog getting from blog:",blog)
     const dispatch = useDispatch()
     const navigate = useNavigate()
     const { id } = useParams()
