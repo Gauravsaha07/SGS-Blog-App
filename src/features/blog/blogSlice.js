@@ -124,7 +124,7 @@ export default blogSlice.reducer
 export const fetchBlogs = createAsyncThunk("FETCH_BLOGS", async (_, thunkAPI) => {
 
     try {
-        const response = await axios.get("https://blog-api-74l6.onrender.com/api/blogs");
+        const response = await axios.get("https://sgs-blog-api.onrender.com/api/blog");
         return response.data.reverse()
     } catch (error) {
         let message = error.response.data.msg;
@@ -146,7 +146,7 @@ export const fetchBlog = createAsyncThunk("FETCH_BLOG", async (id, thunkAPI) => 
 export const createBlog = createAsyncThunk("CREATE_BLOG", async (formData, thunkAPI) => {
     try {
         // Directly send data without authorization headers
-        const response = await axios.post("https://blog-api-74l6.onrender.com/api/blogs", formData)
+        const response = await axios.post("https://sgs-blog-api.onrender.com/api/blog", formData)
         return response.data
     } catch (error) {
         let message = error.response?.data?.message || error.message
@@ -156,11 +156,11 @@ export const createBlog = createAsyncThunk("CREATE_BLOG", async (formData, thunk
 
 export const updateBlog = createAsyncThunk("UPDATE_BLOG", async ({ id, updatedData }, thunkAPI) => {
     try {
-        const findRes = await axios.get(`https://blog-api-74l6.onrender.com/api/blogs`)
+        const findRes = await axios.get(`https://sgs-blog-api.onrender.com/api/blog`)
         const targetItem = findRes.data[0]
         const targetId = targetItem ? targetItem.id || targetItem._id : id
 
-        const response = await axios.patch(`https://blog-api-74l6.onrender.com/api/blogs`, updatedData)
+        const response = await axios.patch(`https://sgs-blog-api.onrender.com/api/blog`, updatedData)
         return response.data
     } catch (error) {
         let message = error.response?.data?.message || error.message
@@ -190,12 +190,12 @@ export const updateBlog = createAsyncThunk("UPDATE_BLOG", async ({ id, updatedDa
 export const removeBlog = createAsyncThunk("REMOVE_BLOG", async (id, thunkAPI) => {
     try {
         // 1. First find the item in json-server to get its internal id
-        const findRes = await axios.get(`https://blog-api-74l6.onrender.com/api/blogs`)
+        const findRes = await axios.get(`https://sgs-blog-api.onrender.com/api/blog`)
         const targetItem = findRes.data[0]
 
         // 2. Delete using the item's internal id or fallback to passed id
         const targetId = targetItem ? targetItem.id || targetItem._id : id
-        await axios.delete(`https://blog-api-74l6.onrender.com/api/blogs`)
+        await axios.delete(`https://sgs-blog-api.onrender.com/api/blog`)
 
         return id
     } catch (error) {
