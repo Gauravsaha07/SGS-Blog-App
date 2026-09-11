@@ -24,7 +24,7 @@ const blogSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
-            .addCase(fetchBlogs.pending, (state, action) => {
+            .addCase(fetchBlogs.pending, (state) => {
                 state.blogLoading = true
                 state.blogSuccess = false
                 state.blogError = false
@@ -41,7 +41,7 @@ const blogSlice = createSlice({
                 state.blogError = true
                 state.blogErrorMessage = action.payload
             })
-            .addCase(fetchBlog.pending, (state, action) => {
+            .addCase(fetchBlog.pending, (state) => {
                 state.blogLoading = true
                 state.blogSuccess = false
                 state.blogError = false
@@ -59,7 +59,7 @@ const blogSlice = createSlice({
                 state.blogErrorMessage = action.payload
             })
 
-            .addCase(createBlog.pending, (state, action) => {
+            .addCase(createBlog.pending, (state) => {
                 state.blogLoading = true
                 state.blogSuccess = false
                 state.blogError = false
@@ -77,7 +77,7 @@ const blogSlice = createSlice({
                 state.blogErrorMessage = action.payload
             })
 
-            .addCase(updateBlog.pending, (state, action) => {
+            .addCase(updateBlog.pending, (state) => {
                 state.blogLoading = true
                 state.blogSuccess = false
                 state.blogError = false
@@ -96,7 +96,7 @@ const blogSlice = createSlice({
                 state.blogErrorMessage = action.payload
             })
 
-            .addCase(removeBlog.pending, (state, action) => {
+            .addCase(removeBlog.pending, (state) => {
                 state.blogLoading = true
                 state.blogSuccess = false
                 state.blogError = false
@@ -104,7 +104,7 @@ const blogSlice = createSlice({
             .addCase(removeBlog.fulfilled, (state, action) => {
                 state.blogLoading = false
                 state.blogSuccess = true
-                state.blogs = state.blogs.filter(blog => blog._id != action.payload._id)
+                state.blogs = state.blogs.filter(blog => blog._id !== action.payload._id)
                 state.blogError = false
             })
             .addCase(removeBlog.rejected, (state, action) => {
@@ -122,103 +122,69 @@ export const { editBlog } = blogSlice.actions
 export default blogSlice.reducer
 
 export const fetchBlogs = createAsyncThunk("FETCH_BLOGS", async (_, thunkAPI) => {
-
     try {
-        const response = await axios.get("https://sgs-blog-api.onrender.com/api/blog");
+        const response = await axios.get("/blog");
         return response.data.reverse()
     } catch (error) {
-        let message = error.response.data.msg;
+        let message = error.response?.data?.message || error.response?.data?.msg || error.message || "Failed to fetch blogs";
         return thunkAPI.rejectWithValue(message)
     }
-
 })
 
 export const fetchBlog = createAsyncThunk("FETCH_BLOG", async (id, thunkAPI) => {
     try {
-        const response = await axios.get("/blogs" + id)
+        const response = await axios.get(`/blog/${id}`)
         return response.data
     } catch (error) {
-        let message = error.response.data.msg
+        let message = error.response?.data?.message || error.response?.data?.msg || error.message || "Failed to fetch blog";
         return thunkAPI.rejectWithValue(message)
     }
 })
 
 export const createBlog = createAsyncThunk("CREATE_BLOG", async (formData, thunkAPI) => {
     try {
-        // Directly send data without authorization headers
-        const response = await axios.post("https://sgs-blog-api.onrender.com/api/blog", formData)
+        const token = thunkAPI.getState().auth.user?.token
+        const config = {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+        const response = await axios.post("/blog", formData, config)
         return response.data
     } catch (error) {
-        let message = error.response?.data?.message || error.message
+        let message = error.response?.data?.message || error.response?.data?.msg || error.message || "Failed to create blog"
         return thunkAPI.rejectWithValue(message)
     }
 })
 
 export const updateBlog = createAsyncThunk("UPDATE_BLOG", async ({ id, updatedData }, thunkAPI) => {
     try {
-        const findRes = await axios.get(`https://sgs-blog-api.onrender.com/api/blog`)
-        const targetItem = findRes.data[0]
-        const targetId = targetItem ? targetItem.id || targetItem._id : id
-
-        const response = await axios.patch(`https://sgs-blog-api.onrender.com/api/blog`, updatedData)
+        const token = thunkAPI.getState().auth.user?.token
+        const config = {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+        const response = await axios.put(`/blog/${id}`, updatedData, config)
         return response.data
     } catch (error) {
-        let message = error.response?.data?.message || error.message
+        let message = error.response?.data?.message || error.response?.data?.msg || error.message || "Failed to update blog"
         return thunkAPI.rejectWithValue(message)
     }
 })
-
-// export const updateBlog = createAsyncThunk("UPDATE_BLOG", async (updatedBlog, thunkAPI) => {
-
-//     let token = thunkAPI.getState().auth.user.token
-//     console.log(token, "token")
-//     let options = {
-//         headers: {
-//             authorization: `Bearer ${token}`
-//         }
-//     }
-
-//     try {
-//         const response = await axios.put(`/blogs/${updatedBlog._id}`, updatedBlog, options)
-//         return response.data
-//     } catch (error) {
-//         let message = error.response.data.msg
-//         return thunkAPI.rejectWithValue(message)
-//     }
-// })
 
 export const removeBlog = createAsyncThunk("REMOVE_BLOG", async (id, thunkAPI) => {
     try {
-        // 1. First find the item in json-server to get its internal id
-        const findRes = await axios.get(`https://sgs-blog-api.onrender.com/api/blog`)
-        const targetItem = findRes.data[0]
-
-        // 2. Delete using the item's internal id or fallback to passed id
-        const targetId = targetItem ? targetItem.id || targetItem._id : id
-        await axios.delete(`https://sgs-blog-api.onrender.com/api/blog`)
-
-        return id
+        const token = thunkAPI.getState().auth.user?.token
+        const config = {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+        const response = await axios.delete(`/blog/${id}`, config)
+        return response.data
     } catch (error) {
-        let message = error.response?.data?.message || error.message
+        let message = error.response?.data?.message || error.response?.data?.msg || error.message || "Failed to remove blog"
         return thunkAPI.rejectWithValue(message)
     }
 })
-
-// export const removeBlog = createAsyncThunk("REMOVE_BLOG", async (id, thunkAPI) => {
-//     console.log(id, "id")
-//     let token = thunkAPI.getState().auth.user.token
-
-//     let options = {
-//         headers: {
-//             authorization: `Bearer ${token}`
-//         }
-//     }
-
-//     try {
-//         const response = await axios.delete(`/blogs/${id}`, options)
-//         return response.data
-//     } catch (error) {
-//         let message = error.response.data.msg
-//         return thunkAPI.rejectWithValue(message)
-//     }
-// })

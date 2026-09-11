@@ -6,7 +6,7 @@ import { Provider } from 'react-redux'
 import store from './features/store.js'
 import axios from 'axios'
 
-axios.defaults.baseURL = 'https://sgs-blog-api.onrender.com/api/blog';
+axios.defaults.baseURL = 'https://sgs-blog-api.onrender.com/api';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

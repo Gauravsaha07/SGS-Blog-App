@@ -9,7 +9,7 @@ function Write({ navigateTo }) {
 
 
   const { user } = useSelector(state => state.auth)
-  const { blog, edit, blogSuccess, blogError, blogErrorMessage, bloLoading } = useSelector(state => state.blog)
+  const { blog, edit, blogSuccess, blogError, blogErrorMessage, blogLoading } = useSelector(state => state.blog)
 
 
   const navigate = useNavigate()
@@ -38,7 +38,7 @@ function Write({ navigateTo }) {
       dispatch(createBlog(formData))
       toast.success("SGS Added Your Blog")
     } else {
-      dispatch(updateBlog(formData))
+      dispatch(updateBlog({ id: edit.blog._id, updatedData: formData }))
       toast.success("SGS Blog Updated Successfully")
     }
     navigate("/")
@@ -59,7 +59,7 @@ function Write({ navigateTo }) {
   }, [user, blogError, blogErrorMessage, blog, blogSuccess, edit])
 
 
-  if (bloLoading) {
+  if (blogLoading) {
     return (
       <LoadingScreen loadingMessage='Creating SGS Blog...' />
     )

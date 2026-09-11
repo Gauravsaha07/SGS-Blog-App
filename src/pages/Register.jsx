@@ -32,10 +32,11 @@ function Register({ navigateTo }) {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (password != confirmPassword) {
-      toast.error('Passwords Does Not Match!')
+    if (password !== confirmPassword) {
+      toast.error('Passwords Do Not Match!')
+      return;
     }
-    dispatch(registerUser(formData))
+    dispatch(registerUser({ name, email, password }))
   }
 
   // Interactive mouse spotlight states
